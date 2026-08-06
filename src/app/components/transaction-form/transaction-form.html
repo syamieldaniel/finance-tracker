@@ -1,0 +1,47 @@
+<form [formGroup]="transactionForm" (ngSubmit)="addTransaction()">
+
+  <!-- Collects the details needed for one income or expense record. -->
+  <h2>Add Transaction</h2>
+
+  <label>Description</label>
+
+  <input
+    type="text"
+    formControlName="description">
+
+  <label>Amount</label>
+
+  <input
+    type="number"
+    formControlName="amount">
+
+  <label>Category</label>
+
+  <select formControlName="category">
+    <option>Food</option>
+    <option>Transport</option>
+    <option>Shopping</option>
+    <option>Entertainment</option>
+    <option>Salary</option>
+    <option>Bills</option>
+    <option>Other</option>
+  </select>
+
+  <label>Type</label>
+
+  <select formControlName="type">
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+  </select>
+
+  <label>Date</label>
+
+  <input
+    type="date"
+    formControlName="date">
+
+  <button type="submit">
+    Add Transaction
+  </button>
+
+</form>

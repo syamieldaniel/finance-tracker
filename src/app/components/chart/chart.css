@@ -1,0 +1,26 @@
+.chart-card {
+  background: white;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.chart-card h2 {
+  margin: 0 0 20px;
+}
+
+.chart-frame {
+  /* Chart.js needs a positioned parent when maintainAspectRatio is false. */
+  display: grid;
+  place-items: stretch;
+  height: 350px;
+  position: relative;
+}
+
+.empty-chart {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  color: #64748b;
+}

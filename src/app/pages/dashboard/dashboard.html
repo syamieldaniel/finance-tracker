@@ -1,0 +1,15 @@
+<section class="dashboard">
+  <!-- Main dashboard summary cards. -->
+  <section class="summary-grid">
+    <app-summary-card title="Balance" [amount]="balance" color="#2563eb"> </app-summary-card>
+
+    <app-summary-card title="Income" [amount]="income" color="#10b981"> </app-summary-card>
+
+    <app-summary-card title="Expenses" [amount]="expense" color="#ef4444"> </app-summary-card>
+  </section>
+
+  <section class="chart-grid">
+    <app-chart></app-chart>
+  </section>
+
+</section>

@@ -1,0 +1,31 @@
+<section class="list-card">
+  <!-- Shows the newest transactions first. -->
+  <h2>Recent Transactions</h2>
+
+  @for (transaction of transactions; track transaction.id) {
+    <div class="transaction">
+      <div>
+        <h3>{{ transaction.description }}</h3>
+
+        <p>
+          {{ transaction.category }}
+        </p>
+
+        <small>
+          {{ transaction.date }}
+        </small>
+      </div>
+
+      <div class="right">
+        <span
+          [class.income]="transaction.type === 'income'"
+          [class.expense]="transaction.type === 'expense'"
+        >
+          RM {{ transaction.amount }}
+        </span>
+
+        <button (click)="delete(transaction.id)">🗑</button>
+      </div>
+    </div>
+  }
+</section>

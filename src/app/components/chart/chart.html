@@ -1,0 +1,20 @@
+<div class="chart-card">
+  <h2>Income vs Expenses</h2>
+
+  <!-- The frame gives Chart.js a stable height to render into. -->
+  <div class="chart-frame">
+    @if (hasChartData) {
+      <!-- baseChart reads the real transaction totals from chart.ts. -->
+      <canvas
+        baseChart
+        [data]="lineChartData"
+        [options]="lineChartOptions"
+        [type]="lineChartType"
+        aria-label="Income and expenses line chart"
+        role="img">
+      </canvas>
+    } @else {
+      <p class="empty-chart">No transaction data yet.</p>
+    }
+  </div>
+</div>
