@@ -1,38 +1,25 @@
-import { Component, inject, signal } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { inject } from '@angular/core';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [FormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
 export class Login {
   private readonly router = inject(Router);
 
-  readonly loginError = signal('');
+  password = '';
+  errorMessage = '';
 
-  readonly loginForm = new FormGroup({
-    password: new FormControl('', {
-      nonNullable: true,
-      validators: [Validators.required],
-    }),
-  });
-
-  onSubmit(): void {
-    this.loginError.set('');
-
-    if (this.loginForm.invalid) {
-      this.loginForm.markAllAsTouched();
-      return;
-    }
-
-    if (this.loginForm.controls.password.value === '123') {
+  login() {
+    if (this.password === '123') {
       void this.router.navigateByUrl('/dashboard');
-      return;
+    } else {
+      this.errorMessage = 'Wrong password';
     }
-
-    this.loginError.set('Password is incorrect.');
   }
 }
