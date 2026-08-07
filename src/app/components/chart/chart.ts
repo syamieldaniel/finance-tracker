@@ -3,8 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BaseChartDirective } from 'ng2-charts';
 
 import { ChartConfiguration } from 'chart.js';
-import { Transaction } from '../../models/transaction';
-import { TransactionService } from '../../services/transaction';
+import { Transaction, TransactionService } from '../../services/transaction';
 
 @Component({
   selector: 'app-chart',
