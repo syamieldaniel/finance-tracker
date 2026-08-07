@@ -1,0 +1,115 @@
+.budgets-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.budgets-page h2 {
+  margin: 0;
+  color: #10201a;
+}
+
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.summary-box,
+.add-budget,
+.budget-card {
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+}
+
+.summary-box p,
+.budget-card p {
+  margin: 0;
+  color: #64748b;
+}
+
+.summary-box h3 {
+  margin: 8px 0 0;
+  color: #047857;
+}
+
+.add-budget {
+  max-width: 420px;
+}
+
+.add-budget h3 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 14px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  color: white;
+  background-color: #047857;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.delete-button {
+  margin-top: 4px;
+  background-color: #dc2626;
+}
+
+.budget-list {
+  display: grid;
+  gap: 16px;
+}
+
+.budget-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.budget-header h3 {
+  margin: 0;
+}
+
+.progress {
+  height: 12px;
+  background-color: #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: #10b981;
+}
+
+.remaining {
+  margin-top: 10px;
+}
+
+@media (max-width: 800px) {
+  .summary-row {
+    grid-template-columns: 1fr;
+  }
+
+  .budget-header {
+    flex-direction: column;
+  }
+}

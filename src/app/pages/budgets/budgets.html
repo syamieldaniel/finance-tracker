@@ -1,0 +1,88 @@
+<section class="budgets-page">
+  <h2>Budgets</h2>
+
+  <section class="summary-row">
+    <div class="summary-box">
+      <p>Total Budget</p>
+      <h3>RM {{ getTotalBudget() }}</h3>
+    </div>
+
+    <div class="summary-box">
+      <p>Total Spent</p>
+      <h3>RM {{ getTotalSpent() }}</h3>
+    </div>
+
+    <div class="summary-box">
+      <p>Remaining</p>
+      <h3>RM {{ getRemainingBudget() }}</h3>
+    </div>
+  </section>
+
+  <section class="add-budget">
+    <h3>Add Budget</h3>
+
+    <label for="category">Category</label>
+    <input
+      id="category"
+      type="text"
+      [(ngModel)]="category"
+      placeholder="Example: Bills"
+    />
+
+    <label for="limit">Budget Limit</label>
+    <input
+      id="limit"
+      type="number"
+      [(ngModel)]="limit"
+      placeholder="Example: 400"
+    />
+
+    <label for="spent">Money Spent</label>
+    <input
+      id="spent"
+      type="number"
+      [(ngModel)]="spent"
+      placeholder="Example: 100"
+    />
+
+    <button type="button" (click)="addBudget()">Add Budget</button>
+  </section>
+
+  <section class="budget-list">
+    @for (budget of budgets; track budget.id) {
+      <div class="budget-card">
+        <div class="budget-header">
+          <h3>{{ budget.category }}</h3>
+          <p>RM {{ budget.spent }} / RM {{ budget.limit }}</p>
+        </div>
+
+        <div class="progress">
+          <div
+            class="progress-bar"
+            [style.width.%]="getProgress(budget)"
+          ></div>
+        </div>
+
+        <p class="remaining">
+          Remaining: RM {{ budget.limit - budget.spent }}
+        </p>
+
+        <label for="spent-{{ budget.id }}">Update Spent</label>
+        <input
+          id="spent-{{ budget.id }}"
+          type="number"
+          [(ngModel)]="budget.spent"
+          (ngModelChange)="updateBudget()"
+        />
+
+        <button
+          class="delete-button"
+          type="button"
+          (click)="deleteBudget(budget.id)"
+        >
+          Delete
+        </button>
+      </div>
+    }
+  </section>
+</section>

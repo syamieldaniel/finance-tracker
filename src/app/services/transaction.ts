@@ -1,7 +1,16 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
-import { Transaction } from '../models/transaction';
+export type TransactionType = 'income' | 'expense';
+
+export interface Transaction {
+  id: number;
+  type: TransactionType;
+  amount: number;
+  description: string;
+  date: string;
+  category: string;
+}
 
 @Injectable({
   providedIn: 'root'

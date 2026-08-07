@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { TransactionService } from '../../services/transaction';
-import { Transaction } from '../../models/transaction';
+import { Transaction, TransactionService } from '../../services/transaction';
 
 @Component({
   selector: 'app-transaction-list',
