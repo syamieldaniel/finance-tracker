@@ -11,6 +11,9 @@
     "isolatedModules": true,
     "experimentalDecorators": true,
     "importHelpers": true,
+    "paths": {
+      "pdf-generator": ["./dist/pdf-generator"]
+    },
     "target": "ES2022",
     "module": "preserve"
   },
@@ -26,6 +29,12 @@
     },
     {
       "path": "./tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/pdf-generator/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/pdf-generator/tsconfig.spec.json"
     }
   ]
 }
