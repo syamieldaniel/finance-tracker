@@ -1,4 +1,16 @@
 <section class="dashboard">
+  <!-- Dashboard actions stay beside the page title for quick report generation. -->
+  <header class="dashboard-header">
+    <div>
+      <p class="eyebrow">Overview</p>
+      <h1>Dashboard</h1>
+    </div>
+
+    <button class="pdf-button" type="button" (click)="downloadPdf()">
+      Generate PDF
+    </button>
+  </header>
+
   <!-- Main dashboard summary cards. -->
   <section class="summary-grid">
     <app-summary-card title="Balance" [amount]="balance" color="#2563eb"> </app-summary-card>

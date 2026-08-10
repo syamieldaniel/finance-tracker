@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
+import { PdfGeneratorService } from 'pdf-generator';
 
 import { Chart } from '../../components/chart/chart';
 import { SummaryCard } from '../../components/summary-card/summary-card';
 
-import { TransactionService } from '../../services/transaction';
+import { Transaction, TransactionService } from '../../services/transaction';
 
 @Component({
   selector: 'app-dashboard',
@@ -13,6 +14,7 @@ import { TransactionService } from '../../services/transaction';
 })
 export class Dashboard {
   private transactionService = inject(TransactionService);
+  private pdfGenerator = inject(PdfGeneratorService);
 
   income = 0;
 
@@ -20,8 +22,13 @@ export class Dashboard {
 
   balance = 0;
 
+  transactions: Transaction[] = [];
+
   constructor() {
+    // Cache the latest transaction list and summary totals for dashboard display and export.
     this.transactionService.getTransactions().subscribe((transactions) => {
+      this.transactions = transactions;
+
       this.income = transactions
         .filter((t) => t.type === 'income')
         .reduce((sum, t) => sum + t.amount, 0);
@@ -32,5 +39,18 @@ export class Dashboard {
 
       this.balance = this.income - this.expense;
     });
+  }
+
+  downloadPdf(): void {
+    // Reuse the same dashboard figures shown on screen to avoid mismatched report totals.
+    this.pdfGenerator.generateFinanceReport(
+      {
+        income: this.income,
+        expense: this.expense,
+        balance: this.balance,
+      },
+      this.transactions,
+      'personal-finance-report.pdf',
+    );
   }
 }
